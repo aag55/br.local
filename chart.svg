@@ -1,0 +1,47 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" >
+	<style><![CDATA[
+		svg {position: relative; display: block; padding: 0;  border: none; text-align: center; margin: 0 auto; }
+
+		#chart line {
+			stroke: silver;
+			stroke-width:1;
+			fill: none;
+			}
+		.phisical 		{fill: url(#RGr); stroke: none; }
+		.emotional 		{fill: url(#GGr); stroke: none; }
+		.intellectual 	{fill: url(#BGr); stroke: none; }
+		.average 		{stroke: yellow; stroke-width:2; }
+
+		text {stroke: none; fill: black;}
+
+		#btnLeft, #btnRight {fill: white; stroke:red; font-size: 3em;}
+		#btnLeft:hover {fill: #E5E5E5;}
+		#btnRight:hover {fill: #E5E5E5;}
+		]]>
+	</style>
+
+   <defs>
+     <linearGradient id="RGr">
+       <stop offset="5%" stop-color="#9f0000" />
+       <stop offset="95%" stop-color="#FF0000" />
+     </linearGradient>
+     <linearGradient id="GGr">
+       <stop offset="5%" stop-color="#025902" />
+       <stop offset="95%" stop-color="#00FF00" />
+     </linearGradient>
+     <linearGradient id="BGr">
+       <stop offset="5%" stop-color="#030f79" />
+       <stop offset="95%" stop-color="#0000FF" />
+     </linearGradient>
+   </defs>
+
+
+	<rect id="substrate" x="0" y="0" width="100%" height="100%" fill="#E5E5E5" />
+	<g id="chart" width="100%" height="100%" >
+		<line x1="0" y1="0" x2="0" y2="100%" /> <!-- the left Y axis -->
+	 	<line x1="0" y1="50%" x2="100%" y2="50%"  /> <!-- the X axis -->
+	</g>
+
+	<script href="/chart.js" />
+
+</svg>
