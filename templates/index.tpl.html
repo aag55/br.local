@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/styles/style.css"/>
+  <title>{{page_title}}</title>
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>{{h1}}</h1>
+    <nav class="site-nav">
+      <a href="/{{lang}}/index.html">{{nav_home}}</a>
+      <a href="/{{lang}}/about-rhythms.html">{{nav_about_rhythms}}</a>
+      <a href="/{{lang}}/physical.html">{{nav_physical}}</a>
+      <a href="/{{lang}}/emotional.html">{{nav_emotional}}</a>
+      <a href="/{{lang}}/intellectual.html">{{nav_intellectual}}</a>
+    </nav>
+    <nav class="lang-switch">
+      <a href="/ru/index.html" data-lang="ru">RU</a>
+      <a href="/en/index.html" data-lang="en">EN</a>
+      <a href="/kz/index.html" data-lang="kz">KK</a>
+    </nav>
+  </header>
+
+  <main class="site-main">
+
+    <div class="intro">
+      <article class="intro-about">
+        <h2>{{intro_about_heading}}</h2>
+        <p>{{intro_about_text}}</p>
+        <a href="/{{lang}}/rhythms-of-life.html">{{intro_more}}</a>
+      </article>
+
+      <form class="calc-form" action="/free-biorhythm-calculator.php" method="post">
+        <input type="hidden" name="lang" value="{{lang}}">
+        <label>
+          {{form_name}}
+          <input type="text" name="name" value="{{name_value}}" />
+        </label>
+        <label>
+          {{form_birthdate}}
+          <input type="text" name="birthdate" value="{{birthdate_value}}" placeholder="{{date_format}}" required />
+        </label>
+        <label>
+          {{form_startdate}}
+          <input type="text" name="startdate" value="{{startdate_value}}" placeholder="{{date_format}}" required />
+        </label>
+        <label>
+          {{form_period}}
+          <input type="text" name="period" value="{{period_value}}" placeholder="{{form_period_placeholder}}" required>
+        </label>
+        <div class="form-actions">
+          <button type="reset">{{form_reset}}</button>
+          <button type="submit">{{form_submit}}</button>
+        </div>
+      </form>
+    </div>
+
+    <section class="rhythms">
+      <article>
+        <h2>{{rhythms_physical_heading}}</h2>
+        <p>{{rhythms_physical_text}}</p>
+        <a href="/{{lang}}/phisical-biorhythm.html">{{intro_more}}</a>
+      </article>
+      <article>
+        <h2>{{rhythms_intellectual_heading}}</h2>
+        <p>{{rhythms_intellectual_text}}</p>
+        <a href="/{{lang}}/intellectual-biorhythm.html">{{intro_more}}</a>
+      </article>
+      <article>
+        <h2>{{rhythms_emotional_heading}}</h2>
+        <p>{{rhythms_emotional_text}}</p>
+        <a href="/{{lang}}/emotional-biorhythm.html">{{intro_more}}</a>
+      </article>
+    </section>
+
+    <section class="celebrities">
+      <h2>{{celebrities_heading}}</h2>
+      <ul class="celebrity-list">
+        <li><a href="/{{lang}}/free-biorhythm-calculator/person.html">{{celebrities_name}}</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <a href="/{{lang}}/about.html">{{footer_about}}</a>
+    <a href="/{{lang}}/copyright.html">{{footer_copyright}}</a>
+    <span>{{footer_counter}}</span>
+  </footer>
+
+  <script>
+    (function () {
+      var links = document.querySelectorAll('.lang-switch a[data-lang]');
+      for (var i = 0; i < links.length; i++) {
+        links[i].addEventListener('click', function () {
+          localStorage.setItem('lang', this.getAttribute('data-lang'));
+        });
+      }
+      var saved = localStorage.getItem('lang');
+      if (saved && (location.pathname === '/' || location.pathname === '/index.html' || location.pathname === '/index.php')) {
+        location.replace('/' + saved + '/index.html');
+      }
+    })();
+  </script>
+
+</body>
+</html>

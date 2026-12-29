@@ -161,3 +161,112 @@ body {
     columns: 1;
   }
 }
+
+.results {
+  display: grid;
+  gap: 1rem;
+}
+
+.results-user {
+  margin: 0;
+}
+
+.form-errors {
+  color: #8b0000;
+}
+
+.form-errors ul {
+  margin: 0.5rem 0;
+  padding-left: 1.25rem;
+}
+
+.results-output {
+  display: grid;
+  gap: 1rem;
+}
+
+.results-output[hidden] {
+  display: none;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.results-table th,
+.results-table td {
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+.results-table th {
+  background: #f0f0f0;
+}
+
+.results-chart {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.chart-legend-physical {
+  color: #a93226;
+}
+
+.chart-legend-emotional {
+  color: #1e8449;
+}
+
+.chart-legend-intellectual {
+  color: #2e86c1;
+}
+
+.biorhythm-chart {
+  width: 100%;
+}
+
+.biorhythm-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chart-grid {
+  stroke: #ddd;
+  stroke-width: 1;
+}
+
+.chart-axis-label {
+  fill: #555;
+  font-size: 12px;
+}
+
+.chart-physical,
+.chart-emotional,
+.chart-intellectual {
+  fill: none;
+  stroke-width: 2;
+}
+
+.chart-physical {
+  stroke: #a93226;
+}
+
+.chart-emotional {
+  stroke: #1e8449;
+}
+
+.chart-intellectual {
+  stroke: #2e86c1;
+}
