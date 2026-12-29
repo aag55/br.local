@@ -1,4 +1,6 @@
 <?php
+require __DIR__ . '/biorhythm.php';
+
 $available_langs = ['ru', 'en', 'kz'];
 $lang = isset($_GET['lang']) ? $_GET['lang'] : 'ru';
 if (!in_array($lang, $available_langs, true)) {
@@ -21,6 +23,10 @@ $replace = ['{{lang}}' => $lang];
 foreach ($strings as $key => $value) {
     $replace['{{' . $key . '}}'] = $value;
 }
+$replace['{{name_value}}'] = '';
+$replace['{{birthdate_value}}'] = '';
+$replace['{{startdate_value}}'] = br_format_date(br_today(), $lang);
+$replace['{{period_value}}'] = '3';
 
 header('Content-Type: text/html; charset=UTF-8');
 echo strtr($template, $replace);

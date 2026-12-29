@@ -33,18 +33,23 @@
         <a href="/{{lang}}/rhythms-of-life.html">{{intro_more}}</a>
       </article>
 
-      <form class="calc-form">
+      <form class="calc-form" action="/free-biorhythm-calculator.php" method="post">
+        <input type="hidden" name="lang" value="{{lang}}">
+        <label>
+          {{form_name}}
+          <input type="text" name="name" value="{{name_value}}" />
+        </label>
         <label>
           {{form_birthdate}}
-          <input type="text" name="birthdate" value="" required />
+          <input type="text" name="birthdate" value="{{birthdate_value}}" placeholder="{{date_format}}" required />
         </label>
         <label>
           {{form_startdate}}
-          <input type="text" name="startdate" value="" required />
+          <input type="text" name="startdate" value="{{startdate_value}}" placeholder="{{date_format}}" required />
         </label>
         <label>
           {{form_period}}
-          <input type="text" name="period" value="3" placeholder="{{form_period_placeholder}}" required>
+          <input type="text" name="period" value="{{period_value}}" placeholder="{{form_period_placeholder}}" required>
         </label>
         <div class="form-actions">
           <button type="reset">{{form_reset}}</button>

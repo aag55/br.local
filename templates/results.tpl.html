@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/styles/style.css"/>
+  <title>{{results_title}} — {{page_title}}</title>
+  <script src="/calculator.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>{{h1}}</h1>
+    <nav class="site-nav">
+      <a href="/{{lang}}/index.html">{{nav_home}}</a>
+    </nav>
+  </header>
+
+  <main class="site-main">
+    <section class="results">
+      <h2>{{results_title}}</h2>
+      <p class="results-user">{{form_name}}: {{name}}</p>
+
+      <div class="form-errors" role="alert">{{errors}}</div>
+
+      <form class="calc-form" action="/free-biorhythm-calculator.php" method="post">
+        <input type="hidden" name="lang" value="{{lang}}">
+        <label>
+          {{form_name}}
+          <input type="text" name="name" value="{{name_value}}" />
+        </label>
+        <label>
+          {{form_birthdate}}
+          <input type="text" name="birthdate" value="{{birthdate_value}}" placeholder="{{date_format}}" required />
+        </label>
+        <label>
+          {{form_startdate}}
+          <input type="text" name="startdate" value="{{startdate_value}}" placeholder="{{date_format}}" required />
+        </label>
+        <label>
+          {{form_period}}
+          <input type="text" name="period" value="{{period_value}}" placeholder="{{form_period_placeholder}}" required>
+        </label>
+        <div class="form-actions">
+          <button type="reset">{{form_reset}}</button>
+          <button type="submit">{{form_submit}}</button>
+        </div>
+      </form>
+
+      <div class="results-output"{{results_hidden}}>
+        <div class="table-wrapper">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>{{results_date}}</th>
+                <th>{{nav_physical}}</th>
+                <th>{{nav_emotional}}</th>
+                <th>{{nav_intellectual}}</th>
+              </tr>
+            </thead>
+            <tbody>{{results_rows}}</tbody>
+          </table>
+        </div>
+
+        <section class="results-chart">
+          <h3>{{results_chart_title}}</h3>
+          <div class="chart-legend">
+            <span class="chart-legend-physical">{{nav_physical}}</span>
+            <span class="chart-legend-emotional">{{nav_emotional}}</span>
+            <span class="chart-legend-intellectual">{{nav_intellectual}}</span>
+          </div>
+          <div id="biorhythm-chart" class="biorhythm-chart" role="img" aria-label="{{results_chart_aria}}"></div>
+          <script type="application/json" id="biorhythm-chart-data">{{chart_data}}</script>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="/{{lang}}/index.html">{{results_back}}</a>
+  </footer>
+
+</body>
+</html>
